@@ -778,11 +778,19 @@ a:hover:not(.c-footer a) {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  display: flex;
   background: none;
   border: none;
   cursor: pointer;
   padding: 20px;
   z-index: 10;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+.left-arrow:hover,
+.right-arrow:hover {
+  color: var(--text-strong);
 }
 
 .left-arrow {
@@ -793,15 +801,13 @@ a:hover:not(.c-footer a) {
   right: 0;
 }
 
+/* The house chevron (inline SVG, 16px, 1.2px stroke, currentColor), not a
+   type glyph: Baskervville draws ‹ › as thin crescents, which read as
+   clipped half-circles. */
 .slider-arrow {
-  color: var(--gloaming-150);
-  font-size: 48px;
-  line-height: 1;
-  transition: color 0.3s;
-}
-
-.slider-arrow:hover {
-  color: var(--limestone-500);
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .slide-nav {
@@ -811,19 +817,22 @@ a:hover:not(.c-footer a) {
   margin-top: 30px;
 }
 
+/* Neutral markers, as the system's bullets are. limestone-500 was lighter
+   than the page, so the dots disappeared. */
 .slide-dot {
-  width: 10px;
-  height: 10px;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  padding: 0;
   border-radius: 50%;
   border: none;
-  background-color: color-mix(in srgb, var(--limestone-500) 30%, transparent);
+  background-color: color-mix(in srgb, var(--marker-color) 30%, transparent);
   cursor: pointer;
   transition: background-color 0.3s;
 }
 
 .slide-dot.active,
 .slide-dot:hover {
-  background-color: var(--limestone-500);
+  background-color: var(--marker-color);
 }
 
 .quote-wrap {
