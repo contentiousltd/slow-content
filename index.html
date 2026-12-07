@@ -54,7 +54,6 @@
           <a href="#" class="brand">
             <span class="c-wordmark-lockup" style="--wordmark-height: 1.021em" role="img" aria-label="Slow Content home">
               <!-- tortoise -->
-              <!-- wordmark -->
             </span>
           </a>
         </div>
@@ -76,7 +75,9 @@
   <section class="section center-copy top">
     <img src="images/arrow.svg" alt="Scroll down" class="arrow">
     <div class="hero-content">
-      <h1 class="heading-3">Slow Content</h1>
+      <!-- The title is the wordmark, set at the hero size. It stays a real h1,
+           named by its aria-label, so it still reads as the page's title. -->
+      <h1 class="heading-3"><span class="hero-wordmark" role="img" aria-label="Slow Content"><!-- wordmark:hero --></span></h1>
       <p class="hero-subhead">An aspiration and a set of values. An <a href="https://www.utterlycontent.com"
           class="link-5">Utterly Content</a> conference keynote with ambitions. An embryonic movement for a better web.
       </p>

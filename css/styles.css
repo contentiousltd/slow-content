@@ -469,6 +469,20 @@ a:hover:not(.c-footer a) {
   font-size: var(--type-size-hero);
 }
 
+/* The title is the wordmark, at the height a line of the hero size would
+   take: 1.021em is the wordmark's box (the package's brand-wordmarks.md). */
+.hero-wordmark {
+  display: block;
+  max-width: 100%;
+}
+
+.hero-wordmark__svg {
+  display: block;
+  height: 1.021em;
+  width: auto;
+  max-width: 100%;
+}
+
 .heading-3-bottom {
   font-family: var(--font-heading-display);
   font-weight: 400;

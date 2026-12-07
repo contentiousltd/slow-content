@@ -6,8 +6,8 @@ const UI = 'node_modules/@contentious/ui';
 const WATCH_TARGETS = ['index.html', 'css', 'js', 'images'];
 
 // Slow Content's wordmark and its tortoise come from the package
-// (brand/slow-content/), inlined at each <!-- wordmark --> and <!-- tortoise -->
-// marker so both fill with the text colour around them: light on the dark
+// (brand/slow-content/), inlined at each <!-- wordmark -->, <!-- wordmark:hero -->
+// and <!-- tortoise --> marker so both fill with the text colour around them: light on the dark
 // hero, light on the footer. Their own titles are dropped and they are hidden
 // from assistive technology: the lockup around them carries the name.
 const inline = (svg, className) => svg
@@ -32,12 +32,15 @@ const ownBlurb = FAMILY.find((site) => site.id === 'slow-content').blurb;
 const blurb = `${ownBlurb[0].toUpperCase()}${ownBlurb.slice(1)}.`;
 
 async function page() {
-  const wordmark = inline(await readFile(`${UI}/brand/slow-content/wordmark.svg`, 'utf8'), 'c-wordmark-lockup__wordmark');
+  const wordmarkSvg = await readFile(`${UI}/brand/slow-content/wordmark.svg`, 'utf8');
+  const wordmark = inline(wordmarkSvg, 'c-wordmark-lockup__wordmark');
+  const heroWordmark = inline(wordmarkSvg, 'hero-wordmark__svg');
   const tortoise = inline(await readFile(`${UI}/brand/slow-content/icon.svg`, 'utf8'), 'c-wordmark-lockup__icon');
   const html = await readFile('index.html', 'utf8');
   await writeFile(
     `${DIST}/index.html`,
     html.replaceAll('<!-- wordmark -->', wordmark)
+      .replace('<!-- wordmark:hero -->', heroWordmark)
       .replaceAll('<!-- tortoise -->', tortoise)
       .replace('<!-- family:elsewhere -->', elsewhere)
       .replace('<!-- family:blurb -->', blurb)
