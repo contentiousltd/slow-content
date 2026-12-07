@@ -58,3 +58,16 @@
     text-decoration: revert-layer;
   }
 }
+
+/* ledger 4: sapling links in the footer. Slow Content wears the practice's
+   signature (data-product="contentious"), whose links on a dark ground are
+   fire. Its own colours are sapling and wave, so the footer takes the pair
+   Content Operating Model's signature already uses on its dark footer:
+   sapling-400, sapling-300 on hover (6.6:1 and 8.4:1 on gloaming-700). The
+   family tooltip cards set their own colours and are unaffected. */
+@layer components {
+  .c-footer {
+    --accent-link-on-reverse: var(--sapling-400);
+    --accent-link-on-reverse-hover: var(--sapling-300);
+  }
+}
