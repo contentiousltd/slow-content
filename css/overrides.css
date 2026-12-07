@@ -1,0 +1,60 @@
+/* ================================================================
+   Overrides: what the design system should have supplied.
+
+   Every block here exists because @contentious/ui does not yet answer
+   something, and each carries the number of its entry in
+   docs/design-deviations.md as "ledger N". When the system answers, the
+   block goes and the entry moves to Answered. `npm run check:ledger`
+   fails if a block has no number or a number has no entry. Tokens only:
+   no hex, no palette copies, no invented values.
+
+   Loaded after the package and the page's own sheet.
+   ================================================================ */
+
+/* ledger 1: the wordmark never runs past its container. The lockup's
+   wordmark is a fixed height with an auto width, so where a column is
+   narrower than the name it would overflow; with this it scales down
+   inside its own box instead. Maturity Tool has the same block. */
+@layer components {
+  .c-wordmark-lockup {
+    max-width: 100%;
+  }
+
+  .c-wordmark-lockup .c-wordmark-lockup__wordmark {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ledger 2: the footer on a phone. The system's .c-footer__in is a fixed
+   1fr 1fr grid and .c-footer__groups a column-flow grid, with no collapse.
+   Below the chrome breakpoint: one column, the groups stacked, as Content
+   Operating Model and Maturity Tool do. */
+@layer components {
+  @media (width < 48rem) {
+    .c-footer .c-footer__in {
+      grid-template-columns: 1fr;
+      gap: calc(var(--u) * 1.5);
+    }
+
+    .c-footer .c-footer__groups {
+      grid-auto-flow: row;
+      gap: calc(var(--u) * 1.5);
+    }
+  }
+}
+
+/* ledger 3: the page's links keep their own colours. The system colours
+   every link with --accent-link and underlines it on hover, in its
+   components layer, which beats this page's own sheet (the base layer).
+   Outside the footer, which takes the system's pair for its inverse ground,
+   each link falls back to the page's own colour and hover. It sits in
+   components.components, the sublayer the package imports its components
+   into, so that revert-layer falls back past it to the page's own rules. */
+@layer components.components {
+  a:not(.c-footer a),
+  a:not(.c-footer a):hover {
+    color: revert-layer;
+    text-decoration: revert-layer;
+  }
+}

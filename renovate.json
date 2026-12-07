@@ -1,0 +1,51 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Suite Renovate config, kept identical across the Contentious repos. Each repo keeps its own copy because the personal-account repos can't read a preset from a private contentiousltd repo.",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/London",
+  "schedule": [
+    "before 9am on Monday"
+  ],
+  "dependencyDashboard": true,
+  "labels": [
+    "dependencies"
+  ],
+  "hostRules": [
+    {
+      "description": "The private @contentiousltd packages on GitHub Packages. CONTENTIOUS_NPM_TOKEN is a classic PAT with read:packages only, stored as a secret in the Mend Renovate developer portal.",
+      "matchHost": "npm.pkg.github.com",
+      "hostType": "npm",
+      "token": "{{ secrets.CONTENTIOUS_NPM_TOKEN }}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Major versions carry breaking changes, so they wait on the Dependency Dashboard and only become a PR when ticked there.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Contentious UI and the other shared packages: exact pins (suite ADR-0014), one PR per release, never automerged and never held for approval (even a 0.x major), raised once a day, before 7am, rather than on the weekly schedule. Until 7 December 2026 they were raised at any time, and a week of fourteen releases re-ran every product's checks on each one (611 Actions minutes).",
+      "matchPackageNames": [
+        "@contentious/**",
+        "@contentiousltd/**"
+      ],
+      "rangeStrategy": "pin",
+      "groupName": "Contentious packages",
+      "groupSlug": "contentious",
+      "schedule": [
+        "before 7am"
+      ],
+      "automerge": false,
+      "dependencyDashboardApproval": false,
+      "labels": [
+        "dependencies",
+        "contentious-ui"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "slow-content",
+  "version": "0.2.0",
+  "private": true,
+  "description": "slowcontent.org: the case for content that takes its time.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "(trap 'kill 0' EXIT; node build.mjs --watch & python3 -m http.server 4173 --directory dist --bind 0.0.0.0)",
+    "check:ledger": "node scripts/check-ledger.mjs --overrides css/overrides.css"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@contentious/ui": "npm:@contentiousltd/ui@0.38.0"
+  }
+}

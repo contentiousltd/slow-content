@@ -1,0 +1,9 @@
+# slowcontent.org builds on Netlify from main. The build installs the private
+# @contentious/ui from GitHub Packages, so the site needs CONTENTIOUS_NPM_TOKEN
+# (a classic PAT with read:packages) in its environment variables; .npmrc reads it.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
