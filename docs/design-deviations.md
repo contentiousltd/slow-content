@@ -33,6 +33,14 @@ GAPS.md.
    rule. Maturity Tool's ledger 4 is the same question: whether a marketing
    page's text links may take their colour from the page.
 
+4. **Sapling links in the footer.** The page wears the practice's signature,
+   whose links on the dark footer are fire (`--accent-link-on-reverse`, fire-350
+   and fire-250). Slow Content's own colours are sapling and wave (Julius,
+   7 December 2026), so `.c-footer` re-points the pair to sapling-400 and
+   sapling-300, the stops Content Operating Model's signature already uses on
+   its dark footer: 6.6:1 and 8.4:1 on gloaming-700. Answered when Slow Content
+   has a signature of its own in the system.
+
 ## Answered
 
 _None yet._
