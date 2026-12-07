@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB" data-product="contentious" data-type="site">
 
 <head>
   <meta charset="utf-8">
@@ -16,37 +16,28 @@
   <meta property="og:type" content="website">
   <meta content="summary_large_image" name="twitter:card">
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <link rel="preload" href="fonts/Bely-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/BelyDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="contentious-ui/fonts/open/Baskervville-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="contentious-ui/fonts/open/Gloock-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- The design system (@contentious/ui), copied into dist/ by build.mjs.
+       data-product="contentious" on <html> is the practice's signature (Slow
+       Content has none of its own); data-type="site" puts the page on the
+       fluid type scale's site tier. semantic.css before products.css: the
+       second re-points tokens under [data-product] at the same specificity. -->
+  <link rel="stylesheet" href="contentious-ui/src/styles/layers.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/tokens.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/base.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/semantic.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/products.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/typography.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/components.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/family-tip.css">
   <link href="css/styles.css" rel="stylesheet">
-  <style>
-    @font-face {
-      font-family: 'Bely';
-      src: url('fonts/Bely-Regular.woff2') format('woff2'),
-        url('fonts/Bely-Regular.woff') format('woff');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Bely';
-      src: url('fonts/Bely-Bold.woff2') format('woff2'),
-        url('fonts/Bely-Bold.woff') format('woff');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Bely Display';
-      src: url('fonts/BelyDisplay-Regular.woff2') format('woff2'),
-        url('fonts/BelyDisplay-Regular.woff') format('woff');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-  </style>
+  <!-- Last: ledgered deviations, docs/design-deviations.md -->
+  <link href="css/overrides.css" rel="stylesheet">
+  <!-- The suite's open fonts: Gloock for display headings, Baskervville for
+       text, Source Sans 3 for labels. -->
+  <link rel="stylesheet" href="contentious-ui/src/styles/fonts-open.css">
   <link href="images/favicon.ico" rel="icon" sizes="48x48">
   <link href="images/favicon.svg" rel="icon" type="image/svg+xml">
   <link href="images/webclip.png" rel="apple-touch-icon">
@@ -60,8 +51,12 @@
     <nav role="banner" class="nav">
       <div class="nav-inner">
         <div class="nav-logo-wrap">
-          <a href="#" class="brand"><img width="120" src="images/Slow-content-tortoise-black---tortoise-only.svg"
-              alt="Slow Content home" class="image-5"></a>
+          <a href="#" class="brand">
+            <span class="c-wordmark-lockup" style="--wordmark-height: 1.021em" role="img" aria-label="Slow Content home">
+              <!-- tortoise -->
+              <!-- wordmark -->
+            </span>
+          </a>
         </div>
         <div class="nav-menu-wrap">
           <div class="nav-menu-2">
@@ -309,15 +304,43 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="wrap">
-      <img src="images/Slow-content-tortoise-black---tortoise-only.svg" width="136" alt="Slow Content tortoise"
-        class="image-6">
-      <h2 class="heading-5">Slow Content</h2>
-      <div class="footer-list">
-        <a href="https://contentious.ltd" class="footer-link">A campaign from Contentious</a>
+  <!-- The design system's footer (.c-footer, as the family's other sites use
+       it): the lockup and the attribution on the left, named link columns on
+       the right, the legal line under a rule, on the inverse surface. -->
+  <footer class="c-marketing c-footer" data-surface="inverse">
+    <div class="c-footer__in c-section__inner">
+      <div>
+        <div class="c-footer__brand">
+          <div class="c-wordmark-lockup" style="--wordmark-height: 1.021em" role="img" aria-label="Slow Content">
+            <!-- tortoise -->
+            <!-- wordmark -->
+          </div>
+        </div>
+        <p><!-- family:blurb --></p>
+        <p>A campaign from <a href="https://contentious.ltd">Contentious</a>.</p>
+      </div>
+      <div class="c-footer__groups">
+        <nav class="c-footer__group" aria-label="This page">
+          <h4>Here</h4>
+          <div class="c-footer__links">
+            <a href="#about">About</a>
+            <a href="#manifesto">Manifesto</a>
+            <a href="#actions">Actions</a>
+            <a href="#links">Links</a>
+          </div>
+        </nav>
+        <nav class="c-footer__group" aria-label="Contentious sites">
+          <h4>Elsewhere</h4>
+          <div class="c-footer__links">
+            <!-- family:elsewhere -->
+          </div>
+        </nav>
       </div>
     </div>
+    <!-- A div, not a p: .c-footer p sets a margin and a 46ch measure that
+         would leave the legal line narrow. -->
+    <div class="c-footer__legal c-section__inner">© <!-- year --> Contentious Ltd. All rights reserved. Contentious Ltd is registered
+      in England and Wales (company no. 10289406), 86-90 Paul Street, London, EC2A 4NE.</div>
   </footer>
 
   <script src="js/main.js"></script>

@@ -4,14 +4,26 @@ Project guidance for Claude Code when working on this codebase.
 
 ## Project Overview
 
-Slow Content is a single-page website promoting thoughtful, quality web content. Originally exported from Webflow, it has been optimised with vanilla JS, self-hosted fonts, and consolidated CSS.
+Slow Content is a single-page website promoting thoughtful, quality web content. Originally exported from Webflow, it has been optimised with vanilla JS and consolidated CSS, and since December 2026 it is built on the family's design system, `@contentious/ui`.
 
 ## Tech Stack
 
-- Static HTML/CSS/JS site
-- Self-hosted Bely fonts (woff/woff2)
-- No build process - edit files directly
-- Hosted on GitHub Pages
+- Static HTML/CSS/JS, plus a small build (`build.mjs`, no bundler) that copies the page and the design system into `dist/`
+- `npm run build` → `dist/`; `npm run dev` builds, watches and serves at localhost:4173
+- Hosted on Netlify (site `slow-content-contentious`), which builds `main` with `netlify.toml`. Netlify DNS holds slowcontent.org.
+- No GitHub Actions: Netlify is the only build, so a merge to `main` is a deploy
+
+## `@contentious/ui` (shared design system)
+
+Installed from GitHub Packages as `@contentiousltd/ui`, aliased back to `@contentious/ui`, at an exact pin (suite ADR-0014). `.npmrc` reads `CONTENTIOUS_NPM_TOKEN` (a classic PAT with `read:packages`): set it in your shell; Netlify has it in the site's environment variables. Renovate (`renovate.json`) opens a PR for each release.
+
+- `<html data-product="contentious" data-type="site">`: the practice's signature (Slow Content has none of its own) and the fluid type scale's site tier.
+- **Fonts are the open ones** from the package: Gloock (display headings), Baskervville (text), Source Sans 3 (labels). **Never add a Bely font file to this repo**: it is public, and the Bely files were removed from its whole history on 7 December 2026. Bely survives only in the wordmark, which is outlines.
+- **The wordmark and the tortoise** come from the package's `brand/slow-content/`; `build.mjs` inlines them at the `<!-- wordmark -->` and `<!-- tortoise -->` markers so they fill with the text colour.
+- **The footer is the system's `.c-footer`.** Its Elsewhere links and its one-line description come from `@contentious/ui/family` (a copy of the meta-repo's `family.yaml`), filled in at `<!-- family:elsewhere -->` and `<!-- family:blurb -->`. Change a link or the line in `family.yaml`, never here.
+- `css/styles.css` sits in the system's `base` layer, so the system's components (the footer) win over the page's element rules. Rules the system should have supplied go in `css/overrides.css`, each numbered against `docs/design-deviations.md`; `npm run check:ledger` keeps the two in step.
+- Colours are palette tokens (`var(--sapling-600)`), never hex. Sizes are the fluid roles (`var(--type-size-h2)` …), never px.
+- Invoke the `contentious-design` skill before changing the page's look.
 
 ## Key Files
 
@@ -37,24 +49,15 @@ Key sections:
 - Typography: https://style.contentious.ltd/design/typography/
 - Voice & tone: https://style.contentious.ltd/words/
 
-### Colours Used in This Project
+### Colours used in this project
 
-From the Contentious palette:
-- **Gloaming 900** `#1A1918` - Dark (near black)
-- **Limestone 500** `#F2F2E7` - Light background (off-white)
-- **Gloaming 700** `#383533` - Dark text
-- **Wave 500** `#89A6AB` - Muted teal (hover states)
-- **Sapling 500** `#81A479` - Muted green (gradients)
-- **Sapling 700** `#678361` - Link green
-- **Sunshine 500** `#E7AB3F` - Accent yellow
-- `hsl(109 19% 56%/ 98%)` - Mobile menu overlay (Sapling-based)
+All from `@contentious/ui`'s palette, as tokens: gloaming-800 (the dark band), limestone-300 (the page), gloaming-500 (body text), wave-500 and wave-550 (hover), sapling-500 and sapling-600 (links, the mobile menu), and wave-750 and sapling-850 in the hero and action gradients.
 
 ### Typography
 
-- **Bely** - Body text (serif, designed by Roxane Gataud)
-- **Bely Display** - Page and section headings
-- Base font size: 24px on desktop
-- Line heights: 1.2em headings, 1.4em body
+- **Gloock** for display headings, **Baskervville** for text, **Source Sans 3** for the small uppercase labels
+- Sizes from the fluid roles: `--type-size-hero` for the page title, `-h1`, `-h2`, `-h3`, `-lede`, `-body`, `-small`, `-label`
+- Headings are never bold
 
 ### Writing Style
 
@@ -120,11 +123,7 @@ From the Contentious palette:
 ```
 
 ### Font Loading
-- Use `font-display: swap` to prevent invisible text
-- Preload critical fonts:
-```html
-<link rel="preload" href="fonts/Font.woff2" as="font" type="font/woff2" crossorigin>
-```
+- The package's `fonts-open.css` uses `font-display: swap`; `index.html` preloads Baskervville and Gloock from `contentious-ui/fonts/open/`
 
 ### Full-Screen Mobile Menu Overlay
 - Use `visibility` + `opacity` for transitions (not `display: none`)
@@ -141,7 +140,7 @@ From the Contentious palette:
 - Main branch: `main`
 - Remote: GitHub (`contentiousltd/slow-content`)
 - Commit messages should be concise and descriptive
-- Push directly to main (no PR workflow for this project)
+- Small content fixes can go straight to main; anything that changes the build or the package pin goes through a PR, since a merge deploys
 
 ## Testing Checklist
 
