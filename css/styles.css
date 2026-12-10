@@ -1280,3 +1280,35 @@ button:focus:not(:focus-visible) {
 
 }
 }
+
+/* The suite's one phone margin, 24px (Julius, 10 December 2026): on phones the
+   nav, hero, features, quotes and lists all sit --page-gutter-phone from the
+   window, as every other product's text does. It was 5% of the width (about
+   19.5px) for the nav and hero and 5vw to 15vw for the rest. */
+@media screen and (max-width: 767px) {
+  .nav,
+  .hero-content {
+    width: auto !important;
+    max-width: none;
+    margin-left: var(--page-gutter-phone, 1.5rem);
+    margin-right: var(--page-gutter-phone, 1.5rem);
+  }
+
+  .feature-wrap {
+    width: auto;
+    margin-left: var(--page-gutter-phone, 1.5rem);
+    margin-right: var(--page-gutter-phone, 1.5rem);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .wrap,
+  .quote-slider {
+    padding-left: var(--page-gutter-phone, 1.5rem);
+    padding-right: var(--page-gutter-phone, 1.5rem);
+  }
+
+  .brand {
+    padding-left: 0;
+  }
+}
