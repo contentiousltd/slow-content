@@ -333,7 +333,7 @@ p {
   margin-bottom: 12px;
   color: var(--sc-text);
   font-size: var(--type-size-body);
-  line-height: 1.5;
+  line-height: var(--body-line-height);
 }
 
 a {
@@ -697,7 +697,7 @@ a:hover:not(.c-footer a) {
   color: var(--limestone-500);
   font-weight: 300;
   font-size: var(--type-size-body);
-  line-height: 1.45;
+  line-height: var(--body-line-height);
 }
 
 /* The actions band's links: pale on the wave ground, with the same wash
