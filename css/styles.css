@@ -32,8 +32,8 @@
   --sc-heading-links: var(--gloaming-700);  /* "Really I just came for the links" */
   --sc-text: var(--gloaming-500);
   --sc-label: var(--gloaming-300);
-  --sc-link: var(--sapling-600);
-  --sc-link-hover: var(--wave-550);
+  --sc-link: var(--sapling-650);          /* 4.9:1 on the page (sapling-600 was 3.94) */
+  --sc-link-hover: var(--wave-650);       /* 5.03:1 (wave-550 was 3.05) */
   --sc-art: var(--gloaming-800);            /* the manifesto's tortoise, at 70% */
   --sc-quote-mark: var(--gloaming-150);
   --sc-on-dark-strong: var(--limestone-500); /* the hero and the band: headings, wordmark, nav */
@@ -915,7 +915,9 @@ a:hover:not(.c-footer a) {
 .quote-wrap {
   display: block;
   width: 50vw;
-  max-width: 1080px;
+  /* Never wider than the slider: on a screen over about 2000px, 50vw ran
+     past it and the right arrow sat on the quote. */
+  max-width: 100%;
   margin-right: auto;
   margin-left: auto;
   padding-left: 40px;
