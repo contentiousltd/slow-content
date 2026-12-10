@@ -1311,4 +1311,22 @@ button:focus:not(:focus-visible) {
   .brand {
     padding-left: 0;
   }
+
+  /* The hero's 1vw inset (767px block above) and the 90%-wide .container
+     ("I agree. What can I do?", the links) kept text off the margin. */
+  .hero-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .container {
+    width: auto;
+    margin-left: var(--page-gutter-phone, 1.5rem);
+    margin-right: var(--page-gutter-phone, 1.5rem);
+  }
+
+  /* The footer: the package before 0.100.0 puts its phone edge at 16px. */
+  .c-footer {
+    --chrome-gutter: var(--page-gutter-phone, 1.5rem);
+  }
 }
