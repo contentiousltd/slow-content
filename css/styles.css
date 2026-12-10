@@ -667,6 +667,12 @@ a:hover:not(.c-footer a) {
   color: var(--sapling-300);
 }
 
+/* The hero is dark in both schemes, so its link's hover is the pale wave the
+   dark page uses, not the light page's wave-650 (Julius, 10 December 2026). */
+.section.center-copy {
+  --sc-link-hover: var(--wave-300);
+}
+
 .paragraph-3 {
   margin: 100px 0;
   color: var(--limestone-500);
