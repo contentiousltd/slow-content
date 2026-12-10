@@ -30,7 +30,11 @@ GAPS.md.
    colours every link with `--accent-link` and underlines it on hover, which beats
    the page's own link colours (sapling text links, limestone nav, the wave
    underline on hover). Outside the footer each link reverts to the page's own
-   rule. Maturity Tool's ledger 4 is the same question: whether a marketing
+   rule: colour, decoration, the bar (box-shadow) and the transition. The
+   transition matters: the page's hover adds 5px of padding under the bar, and
+   with the system's transition (box-shadow and colour only) the padding
+   snapped back on mouse-out while the bar faded, so the bar jumped up onto the
+   word (Julius, 10 December 2026). Maturity Tool's ledger 4 is the same question: whether a marketing
    page's text links may take their colour from the page.
 
 4. **Sapling links in the footer.** The page wears the practice's signature,
