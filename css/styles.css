@@ -350,14 +350,13 @@ a:hover:not(.c-footer a) {
    from the words around them by more than colour (WCAG 1.4.1; Julius,
    10 December 2026, option C): a band of the link's own colour at
    14% behind the lower third of the word. On hover the page's wave bar
-   (a:hover, which outweighs this) replaces it. The actions band keeps its
-   own underline. */
-p a:not(.calltoaction a) {
+   (a:hover, which outweighs this) replaces it. */
+p a {
   /* The wash's colour is named, not currentColor: Chrome can't blend a
      currentColor shadow into the hover bar, so the wash vanished at the
      start of the hover and the bar faded in from nothing. */
   --sc-wash-ink: var(--sc-link);
-  box-shadow: inset 0 -0.32em 0 0 color-mix(in srgb, var(--sc-wash-ink) 14%, transparent);
+  box-shadow: inset 0 -0.32em 0 0 color-mix(in srgb, var(--sc-wash-ink) var(--sc-wash-mix, 14%), transparent);
 }
 
 /* The hero's link is pale sapling on the dark hero; its wash follows. */
@@ -676,8 +675,9 @@ a:hover:not(.c-footer a) {
   color: var(--sapling-300);
 }
 
-/* The hero is dark in both schemes, so its link's hover is the pale wave the
+/* The hero and its nav are dark in both schemes, so their links' hover is the pale wave the
    dark page uses, not the light page's wave-650 (Julius, 10 December 2026). */
+.hero,
 .section.center-copy {
   --sc-link-hover: var(--wave-300);
 }
@@ -700,10 +700,16 @@ a:hover:not(.c-footer a) {
   line-height: 1.45;
 }
 
+/* The actions band's links: pale on the wave ground, with the same wash
+   as the rest of the page, in limestone and a little stronger so it shows
+   on the colour (Julius, 10 December 2026: it replaces the solid 2px line).
+   The hover keeps the text pale: the page's hover colour is for the light
+   page and was 1.3:1 here. */
 .calltoaction a {
-  box-shadow: inset 0 -2px 0 0 var(--wave-350);
+  --sc-wash-ink: var(--limestone-300);
+  --sc-wash-mix: 22%;
+  --sc-link-hover: var(--limestone-300);
   color: var(--limestone-300);
-  padding-bottom: 5px;
 }
 
 .heading-7 {
