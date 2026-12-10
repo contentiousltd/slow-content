@@ -348,7 +348,7 @@ a:hover:not(.c-footer a) {
 
 /* Links in running text carry a soft wash at rest, so they're told apart
    from the words around them by more than colour (WCAG 1.4.1; Julius,
-   10 December 2026, trying option C): a band of the link's own colour at
+   10 December 2026, option C): a band of the link's own colour at
    14% behind the lower third of the word. On hover the page's wave bar
    (a:hover, which outweighs this) replaces it. The actions band keeps its
    own underline. */
