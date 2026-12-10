@@ -330,7 +330,7 @@ h4 {
 }
 
 p {
-  margin-bottom: 12px;
+  margin-bottom: var(--paragraph-space, 1.2em);
   color: var(--sc-text);
   font-size: var(--type-size-body);
   line-height: var(--body-line-height);
@@ -693,7 +693,7 @@ a:hover:not(.c-footer a) {
 }
 
 .calltoaction {
-  margin-bottom: 30px;
+  margin-bottom: var(--paragraph-space, 1.2em);
   color: var(--limestone-500);
   font-weight: 300;
   font-size: var(--type-size-body);
@@ -983,7 +983,7 @@ a:hover:not(.c-footer a) {
 /* Rich text
    ========================================================================== */
 .rich-text p {
-  margin-bottom: 1em;
+  margin-bottom: var(--paragraph-space, 1.2em);
 }
 
 .rich-text a {
