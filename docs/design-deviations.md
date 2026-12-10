@@ -41,6 +41,14 @@ GAPS.md.
    its dark footer: 6.6:1 and 8.4:1 on gloaming-700. Answered when Slow Content
    has a signature of its own in the system.
 
+5. **The sun and moon in the page's own phone menu.** The system's switch
+   (`.c-scheme`, `scheme-toggle.css`) has colours for the top bar and for
+   `SiteMenu`, not for a page's own menu. Slow Content's phone menu is its
+   sapling overlay with gloaming-650 ink, so the switch there takes that ink,
+   the pressed button gloaming-650 with a sapling icon, and 44px targets.
+   Answered when Slow Content moves to the system's `SiteMenu` or the switch
+   reads a menu-ink role a page can set.
+
 ## Answered
 
 _None yet._

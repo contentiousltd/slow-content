@@ -56,6 +56,10 @@
   a:not(.c-footer a):hover {
     color: revert-layer;
     text-decoration: revert-layer;
+    /* Since 0.45 the system's link draws its bar with box-shadow, which took
+       over the page's own wave underline (the actions band's links lost
+       theirs at rest). */
+    box-shadow: revert-layer;
   }
 }
 
@@ -69,5 +73,33 @@
   .c-footer {
     --accent-link-on-reverse: var(--sapling-400);
     --accent-link-on-reverse-hover: var(--sapling-300);
+  }
+}
+
+/* ledger 5: the sun and moon in the page's own phone menu. The system styles
+   its switch for the top bar and for SiteMenu; Slow Content's menu is its
+   own sapling overlay, whose ink is gloaming-650. The page's sheet sits in
+   the base layer, under the switch's components, so the menu's colours and
+   44px targets are set here. */
+@layer components {
+  @media (max-width: 991px) {
+    .nav-menu-2 .nav-scheme {
+      border-color: color-mix(in srgb, var(--gloaming-650) 60%, transparent);
+    }
+
+    .nav-menu-2 .nav-scheme .c-scheme__btn {
+      width: 44px;
+      height: 44px;
+      color: var(--gloaming-650);
+    }
+
+    .nav-menu-2 .nav-scheme .c-scheme__btn[aria-pressed='true'] {
+      background: var(--gloaming-650);
+      color: var(--sapling-500);
+    }
+
+    .nav-menu-2 .nav-scheme .c-scheme__btn:focus-visible {
+      outline-color: var(--gloaming-650);
+    }
   }
 }
