@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-product="contentious" data-type="site">
+<html lang="en-GB" data-product="contentious" data-type="site" data-scheme="auto">
 
 <head>
   <meta charset="utf-8">
@@ -24,6 +24,10 @@
        Content has none of its own); data-type="site" puts the page on the
        fluid type scale's site tier. semantic.css before products.css: the
        second re-points tokens under [data-product] at the same specificity. -->
+  <!-- Dark mode (suite ADR-0021): data-scheme="auto" lets the reader's system
+       decide; this puts a saved sun-or-moon choice on <html> before the first
+       paint, so it must stay synchronous and ahead of the stylesheets. -->
+  <script src="contentious-ui/scheme/init.js"></script>
   <link rel="stylesheet" href="contentious-ui/src/styles/layers.css">
   <link rel="stylesheet" href="contentious-ui/src/styles/tokens.css">
   <link rel="stylesheet" href="contentious-ui/src/styles/base.css">
@@ -32,6 +36,7 @@
   <link rel="stylesheet" href="contentious-ui/src/styles/typography.css">
   <link rel="stylesheet" href="contentious-ui/src/styles/components.css">
   <link rel="stylesheet" href="contentious-ui/src/styles/family-tip.css">
+  <link rel="stylesheet" href="contentious-ui/src/styles/scheme-toggle.css">
   <link href="css/styles.css" rel="stylesheet">
   <!-- Last: ledgered deviations, docs/design-deviations.md -->
   <link href="css/overrides.css" rel="stylesheet">
@@ -63,6 +68,16 @@
             <a href="#manifesto" class="nav-link">Manifesto</a>
             <a href="#actions" class="nav-link">Actions</a>
             <a href="#links" class="nav-link">Links</a>
+            <!-- The sun and moon (the package's SchemeToggle markup). On the dark
+                 hero in both schemes, so it takes the inverse surface's roles. -->
+            <div class="c-scheme nav-scheme" data-surface="inverse" role="group" aria-label="Colour scheme">
+              <button type="button" class="c-scheme__btn" data-scheme-choice="light" aria-label="Light" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.6 5.6L7 7M17 17L18.4 18.4M18.4 5.6L17 7M7 17L5.6 18.4" /></svg>
+              </button>
+              <button type="button" class="c-scheme__btn" data-scheme-choice="dark" aria-label="Dark" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4A8 8 0 1 0 20 14.5Z" /></svg>
+              </button>
+            </div>
           </div>
           <button class="menu-button" aria-label="Toggle menu" aria-expanded="false">
             <span class="menu-icon"></span>
@@ -111,8 +126,7 @@
         <p>In the world of books, the 10 pillars of the Slow Content Manifesto would mostly seem like accepted wisdom.
           In the world of online content they need some brave tortoises to stand up for them.</p>
       </div>
-      <div class="feature-image"><img src="images/Slow-content-tortoise-black---tortoise-only.svg" width="386"
-          alt="A tortoise" class="image-2"></div>
+      <div class="feature-image"><!-- art:tortoise --></div>
     </div>
 
     <div class="feature-wrap reverse">
@@ -225,7 +239,7 @@
       <div class="slider-container">
         <div class="slide active">
           <div class="quote-wrap">
-            <img src="images/quotation.svg" width="120" alt="" class="quote-icon">
+            <!-- art:quote -->
             <p class="heading-4">Language actually does <em>create</em> things, and it creates momentum and pressure.
               That's why we're focused on it.</p>
             <div class="quote-attribution">
@@ -237,7 +251,7 @@
         </div>
         <div class="slide">
           <div class="quote-wrap">
-            <img src="images/quotation.svg" width="120" alt="" class="quote-icon">
+            <!-- art:quote -->
             <p class="heading-4">If we're concerned about ideas, we have to slow things down.</p>
             <div class="quote-attribution">
               <p>Jeffrey Zeldman, <a href="https://www.youtube.com/watch?v=3dPF0TbX5Jc"><strong>A List
@@ -345,6 +359,10 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script type="module">
+    import { initSchemeToggles } from './contentious-ui/scheme/index.js';
+    initSchemeToggles();
+  </script>
 </body>
 
 </html>

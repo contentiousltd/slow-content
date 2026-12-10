@@ -36,12 +36,30 @@ async function page() {
   const wordmark = inline(wordmarkSvg, 'c-wordmark-lockup__wordmark');
   const heroWordmark = inline(wordmarkSvg, 'hero-wordmark__svg');
   const tortoise = inline(await readFile(`${UI}/brand/slow-content/icon.svg`, 'utf8'), 'c-wordmark-lockup__icon');
+  // The manifesto's tortoise and the quote marks, inlined at <!-- art:tortoise --> and
+  // <!-- art:quote --> so they fill with currentColor: the page sets a light and a
+  // dark colour for each (css/styles.css, "Dark mode"), where an <img> could only be
+  // one colour in both schemes.
+  const art = async (file, className, label) => (await readFile(`images/${file}`, 'utf8'))
+    .replace(/<\?xml[^>]*>\s*/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(title|desc)>[\s\S]*?<\/\1>/g, '')
+    .replace(/\s(width|height)="[^"]*"/g, '')
+    .replace(/fill="#[0-9A-Fa-f]{3,6}"/g, 'fill="currentColor"')
+    .replace('<svg ', label
+      ? `<svg class="${className}" role="img" aria-label="${label}" fill="currentColor" `
+      : `<svg class="${className}" aria-hidden="true" focusable="false" `)
+    .trim();
+  const featureTortoise = await art('Slow-content-tortoise-black---tortoise-only.svg', 'image-2', 'A tortoise');
+  const quote = await art('quotation.svg', 'quote-icon');
   const html = await readFile('index.html', 'utf8');
   await writeFile(
     `${DIST}/index.html`,
     html.replaceAll('<!-- wordmark -->', wordmark)
       .replace('<!-- wordmark:hero -->', heroWordmark)
       .replaceAll('<!-- tortoise -->', tortoise)
+      .replace('<!-- art:tortoise -->', featureTortoise)
+      .replaceAll('<!-- art:quote -->', quote)
       .replace('<!-- family:elsewhere -->', elsewhere)
       .replace('<!-- family:blurb -->', blurb)
       .replace('<!-- year -->', String(new Date().getFullYear())),
@@ -56,6 +74,9 @@ async function build() {
     cp('css', `${DIST}/css`, { recursive: true }),
     cp('js', `${DIST}/js`, { recursive: true }),
     cp('images', `${DIST}/images`, { recursive: true }),
+    // Dark mode (suite ADR-0021): init.js runs in <head> before the first paint and
+    // puts a saved sun-or-moon choice on <html>; index.js wires the sun and moon.
+    cp(`${UI}/src/scheme`, `${DIST}/contentious-ui/scheme`, { recursive: true }),
     cp(`${UI}/src/styles`, `${DIST}/contentious-ui/src/styles`, { recursive: true }),
     // The open fonts only (OFL). The Bely files beside them are for the
     // wordmarks' outlines and must never be published.

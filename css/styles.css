@@ -15,6 +15,64 @@
 @layer base {
 
 /* ==========================================================================
+   0. COLOUR ROLES, LIGHT AND DARK
+   The page's own colours, as roles, so dark mode (suite ADR-0021) re-points
+   them in one place. Light values are the page as it was. Dark values follow
+   the suite's dark set (Julius, 10 December 2026): ground gloaming-800,
+   headings and wordmarks limestone-600, body limestone-750, secondary
+   limestone-900. Neutral bands go dark; the hero and the actions gradient
+   are colour and stay as they are, only their text quietens. Written twice,
+   as the package's own dark rules are: once for a reader whose system is
+   dark (data-scheme="auto"), once for a reader who chose the moon.
+   ========================================================================== */
+:root {
+  --sc-page: var(--limestone-300);
+  --sc-band: var(--gloaming-800);           /* "Why we're here" */
+  --sc-heading: var(--gloaming-800);        /* the pillars */
+  --sc-heading-links: var(--gloaming-700);  /* "Really I just came for the links" */
+  --sc-text: var(--gloaming-500);
+  --sc-label: var(--gloaming-300);
+  --sc-link: var(--sapling-650);          /* 4.9:1 on the page (sapling-600 was 3.94) */
+  --sc-link-hover: var(--wave-650);       /* 5.03:1 (wave-550 was 3.05) */
+  --sc-art: var(--gloaming-800);            /* the manifesto's tortoise, at 70% */
+  --sc-quote-mark: var(--gloaming-150);
+  --sc-on-dark-strong: var(--limestone-500); /* the hero and the band: headings, wordmark, nav */
+  --sc-on-dark-body: var(--limestone-500);   /* the hero's subhead */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-scheme="auto"] {
+    --sc-page: var(--gloaming-800);
+    --sc-band: var(--gloaming-750);
+    --sc-heading: var(--limestone-600);
+    --sc-heading-links: var(--limestone-600);
+    --sc-text: var(--limestone-750);
+    --sc-label: var(--limestone-900);
+    --sc-link: var(--sapling-400);
+    --sc-link-hover: var(--wave-300);
+    --sc-art: var(--limestone-600);
+    --sc-quote-mark: var(--gloaming-550);
+    --sc-on-dark-strong: var(--limestone-600);
+    --sc-on-dark-body: var(--limestone-750);
+  }
+}
+
+:root[data-scheme="dark"] {
+  --sc-page: var(--gloaming-800);
+  --sc-band: var(--gloaming-750);
+  --sc-heading: var(--limestone-600);
+  --sc-heading-links: var(--limestone-600);
+  --sc-text: var(--limestone-750);
+  --sc-label: var(--limestone-900);
+  --sc-link: var(--sapling-400);
+  --sc-link-hover: var(--wave-300);
+  --sc-art: var(--limestone-600);
+  --sc-quote-mark: var(--gloaming-550);
+  --sc-on-dark-strong: var(--limestone-600);
+  --sc-on-dark-body: var(--limestone-750);
+}
+
+/* ==========================================================================
    1. RESET (normalize.css v3.0.3)
    ========================================================================== */
 
@@ -237,7 +295,7 @@ th {
 h1 {
   margin-top: 20px;
   margin-bottom: 10px;
-  color: var(--limestone-500);
+  color: var(--sc-on-dark-strong);
   font-size: var(--type-size-hero);
   line-height: 1.1;
   font-weight: 400;
@@ -246,7 +304,7 @@ h1 {
 h2 {
   margin-top: 20px;
   margin-bottom: 20px;
-  color: var(--limestone-500);
+  color: var(--sc-on-dark-strong);
   font-size: var(--type-size-h2);
   line-height: 1.2;
   font-weight: 400;
@@ -255,7 +313,7 @@ h2 {
 h3 {
   margin-top: 10px;
   margin-bottom: 25px;
-  color: var(--gloaming-500);
+  color: var(--sc-text);
   font-weight: 400;
   font-size: var(--type-size-h3);
   line-height: 1.3;
@@ -273,19 +331,19 @@ h4 {
 
 p {
   margin-bottom: 12px;
-  color: var(--gloaming-500);
+  color: var(--sc-text);
   font-size: var(--type-size-body);
   line-height: 1.5;
 }
 
 a {
-  color: var(--sapling-600);
+  color: var(--sc-link);
   text-decoration: none;
   transition: all 1s ease-in-out;
 }
 
 a:hover:not(.c-footer a) {
-  color: var(--wave-550);
+  color: var(--sc-link-hover);
 }
 
 /* Body
@@ -300,7 +358,7 @@ body {
 }
 
 .body {
-  background-color: var(--limestone-300);
+  background-color: var(--sc-page);
   font-family: var(--font-body);
 }
 
@@ -319,7 +377,7 @@ body {
   height: auto;
   padding-top: 10vh;
   padding-bottom: 10vh;
-  background-color: var(--gloaming-800);
+  background-color: var(--sc-band);
 }
 
 .section.wide.img {
@@ -407,7 +465,7 @@ body {
   padding-right: 0px;
   padding-left: 0px;
   flex: 0 auto;
-  color: var(--limestone-500);
+  color: var(--sc-on-dark-strong);
   font-weight: 400;
   transition: all 1s ease-in-out;
   font-size: var(--type-size-body);
@@ -430,7 +488,7 @@ a:hover:not(.c-footer a) {
   display: block;
   /* The lockup's wordmark is 1.021em of this: the nav text's size, as the
      design system's lockup guidance has it. Light on the dark hero. */
-  color: var(--limestone-500);
+  color: var(--sc-on-dark-strong);
   font-size: var(--type-size-body);
 }
 
@@ -458,7 +516,7 @@ a:hover:not(.c-footer a) {
 
 .hero-subhead {
   max-width: 60%;
-  color: var(--limestone-500);
+  color: var(--sc-on-dark-body);
   font-size: var(--type-size-lede);
   line-height: 1.45;
 }
@@ -534,7 +592,10 @@ a:hover:not(.c-footer a) {
   border: 0;
 }
 
-.feature-image img {
+/* The tortoise is inline SVG (build.mjs), so it takes its size here: the
+   386px the <img> had. */
+.feature-image .image-2 {
+  width: 386px;
   max-width: 50vw;
   height: auto;
 }
@@ -576,7 +637,7 @@ a:hover:not(.c-footer a) {
   display: inline-block;
   padding-bottom: 5px;
   border-bottom: 0;
-  color: var(--gloaming-300);
+  color: var(--sc-label);
   text-transform: uppercase;
   font-family: var(--font-ui);
   font-size: var(--type-size-label);
@@ -587,7 +648,7 @@ a:hover:not(.c-footer a) {
    ========================================================================== */
 .black-text {
   font-family: var(--font-heading-display);
-  color: var(--gloaming-800);
+  color: var(--sc-heading);
   font-weight: 400;
   font-size: var(--type-size-h2);
 }
@@ -622,7 +683,7 @@ a:hover:not(.c-footer a) {
 
 .heading-7 {
   font-family: var(--font-heading-display);
-  color: var(--gloaming-700);
+  color: var(--sc-heading-links);
   font-weight: 400;
 }
 
@@ -632,6 +693,7 @@ a:hover:not(.c-footer a) {
   max-width: 90%;
   flex: 0 0 auto;
   filter: opacity(0.7);
+  color: var(--sc-art);
 }
 
 
@@ -657,6 +719,21 @@ a:hover:not(.c-footer a) {
 /* ==========================================================================
    3. COMPONENTS & OVERRIDES
    ========================================================================== */
+
+/* The sun and moon (the package's .c-scheme), last in the nav. It sits on the
+   dark hero in both schemes, so the markup gives it the inverse surface's
+   roles. Level with the nav links' text, which carries 40px of padding above. */
+.nav-menu-2 {
+  align-items: center;
+}
+
+.nav-scheme {
+  margin-left: 15px;
+  margin-top: 20px;
+  /* The pressed button's icon is the page's ground, which the inverse
+     surface leaves light: here the ground is the dark hero. */
+  --surface-page: var(--gloaming-800);
+}
 
 /* Viewport height fix for mobile
    ========================================================================== */
@@ -838,7 +915,9 @@ a:hover:not(.c-footer a) {
 .quote-wrap {
   display: block;
   width: 50vw;
-  max-width: 1080px;
+  /* Never wider than the slider: on a screen over about 2000px, 50vw ran
+     past it and the right arrow sat on the quote. */
+  max-width: 100%;
   margin-right: auto;
   margin-left: auto;
   padding-left: 40px;
@@ -857,7 +936,11 @@ a:hover:not(.c-footer a) {
 }
 
 .quote-icon {
-  margin-bottom: 45px;
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: 0 0 45px;
+  color: var(--sc-quote-mark);
 }
 
 .heading-4 {
@@ -986,6 +1069,20 @@ button:focus:not(:focus-visible) {
   }
 
   .nav-menu-2.open .nav-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* In the sapling menu the sun and moon take the menu's ink, as the links
+     do, at a tap target's size, and arrive after the last link. */
+  .nav-menu-2 .nav-scheme {
+    margin: 30px 0 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease-out 0.5s, transform 0.4s ease-out 0.5s;
+  }
+
+  .nav-menu-2.open .nav-scheme {
     opacity: 1;
     transform: translateY(0);
   }

@@ -17,7 +17,8 @@ Slow Content is a single-page website promoting thoughtful, quality web content.
 
 Installed from GitHub Packages as `@contentiousltd/ui`, aliased back to `@contentious/ui`, at an exact pin (suite ADR-0014). `.npmrc` reads `CONTENTIOUS_NPM_TOKEN` (a classic PAT with `read:packages`): set it in your shell; Netlify has it in the site's environment variables. Renovate (`renovate.json`) opens a PR for each release.
 
-- `<html data-product="contentious" data-type="site">`: the practice's signature (Slow Content has none of its own) and the fluid type scale's site tier.
+- `<html data-product="contentious" data-type="site" data-scheme="auto">`: the practice's signature (Slow Content has none of its own), the fluid type scale's site tier, and dark mode (suite ADR-0021, on since 10 December 2026). `contentious-ui/scheme/init.js` runs in `<head>` before the stylesheets; the sun and moon sit in the nav and the phone menu (ledger 5).
+- **Dark mode colours** live in the `--sc-*` roles at the top of `css/styles.css`, each with a light and a dark value (written under both `prefers-color-scheme` + `data-scheme="auto"` and `data-scheme="dark"`). Any new colour needs both. The hero and action gradients and the sapling phone menu stay the same in both schemes.
 - **Fonts are the open ones** from the package: Gloock (display headings), Baskervville (text), Source Sans 3 (labels). **Never add a Bely font file to this repo**: it is public, and the Bely files were removed from its whole history on 7 December 2026. Bely survives only in the wordmark, which is outlines.
 - **The wordmark and the tortoise** come from the package's `brand/slow-content/`; `build.mjs` inlines them at the `<!-- wordmark -->`, `<!-- wordmark:hero -->` and `<!-- tortoise -->` markers so they fill with the text colour. The page title (the h1) is the wordmark, named by its `aria-label`; the header shows the tortoise alone.
 - **The footer is the system's `.c-footer`.** Its Elsewhere links and its one-line description come from `@contentious/ui/family` (a copy of the meta-repo's `family.yaml`), filled in at `<!-- family:elsewhere -->` and `<!-- family:blurb -->`. Change a link or the line in `family.yaml`, never here.
@@ -51,7 +52,7 @@ Key sections:
 
 ### Colours used in this project
 
-All from `@contentious/ui`'s palette, as tokens: gloaming-800 (the dark band), limestone-300 (the page), gloaming-500 (body text), wave-500 and wave-550 (hover), sapling-500 and sapling-600 (links, the mobile menu), and wave-750 and sapling-850 in the hero and action gradients.
+All from `@contentious/ui`'s palette, as tokens, through the `--sc-*` roles: limestone-300 page and gloaming-800 band (dark: gloaming-800 and 750), gloaming-500 body text (dark limestone-750), sapling-650 links with wave-650 hover (4.9:1 and 5:1; dark sapling-400 and wave-300), sapling-500 for the mobile menu, and wave-750 and sapling-850 in the hero and action gradients.
 
 ### Typography
 
@@ -149,4 +150,4 @@ Before pushing:
 - [ ] Test mobile menu open/close
 - [ ] Verify all links work (run link checker)
 - [ ] Check font loading (no FOUT)
-- [ ] Test dark mode favicon
+- [ ] Test dark mode (system setting and the sun and moon) and the dark mode favicon
