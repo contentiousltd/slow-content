@@ -349,7 +349,7 @@ a:hover:not(.c-footer a) {
 /* Links in running text carry a hairline at rest, so they're told apart
    from the words around them by more than colour (WCAG 1.4.1; Julius,
    10 December 2026, trying option D): 1px, low under the word, a fifth of
-   the link's colour, broken around descenders. On hover it fades out and the
+   the link's colour, low enough to clear the descenders. On hover it fades and the
    wave bar takes over. The actions band keeps its own underline. */
 p a:not(.calltoaction a) {
   text-decoration-line: underline;
