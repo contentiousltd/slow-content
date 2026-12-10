@@ -346,21 +346,14 @@ a:hover:not(.c-footer a) {
   color: var(--sc-link-hover);
 }
 
-/* Links in running text carry a hairline at rest, so they're told apart from
-   the words around them by more than colour (WCAG 1.4.1; Julius, 10 December
-   2026, option A): 1px, low under the word, a third of the link's colour,
-   broken around descenders. On hover it fades out and the wave bar takes
-   over. The actions band keeps its own underline. */
+/* Links in running text carry a soft wash at rest, so they're told apart
+   from the words around them by more than colour (WCAG 1.4.1; Julius,
+   10 December 2026, trying option C): a band of the link's own colour at
+   14% behind the lower third of the word. On hover the page's wave bar
+   (a:hover, which outweighs this) replaces it. The actions band keeps its
+   own underline. */
 p a:not(.calltoaction a) {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-  text-decoration-skip-ink: auto;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-}
-
-p a:not(.calltoaction a):hover {
-  text-decoration-color: transparent;
+  box-shadow: inset 0 -0.32em 0 0 color-mix(in srgb, currentColor 14%, transparent);
 }
 
 /* Body
