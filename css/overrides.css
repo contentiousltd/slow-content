@@ -60,6 +60,10 @@
        over the page's own wave underline (the actions band's links lost
        theirs at rest). */
     box-shadow: revert-layer;
+    /* And the page's own transition (all 1s): the system's moves only
+       box-shadow and colour, so the hover's 5px padding snapped back while
+       the bar faded, and the bar jumped up onto the word on mouse-out. */
+    transition: revert-layer;
   }
 }
 

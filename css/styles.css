@@ -346,6 +346,25 @@ a:hover:not(.c-footer a) {
   color: var(--sc-link-hover);
 }
 
+/* Links in running text carry a soft wash at rest, so they're told apart
+   from the words around them by more than colour (WCAG 1.4.1; Julius,
+   10 December 2026, option C): a band of the link's own colour at
+   14% behind the lower third of the word. On hover the page's wave bar
+   (a:hover, which outweighs this) replaces it. The actions band keeps its
+   own underline. */
+p a:not(.calltoaction a) {
+  /* The wash's colour is named, not currentColor: Chrome can't blend a
+     currentColor shadow into the hover bar, so the wash vanished at the
+     start of the hover and the bar faded in from nothing. */
+  --sc-wash-ink: var(--sc-link);
+  box-shadow: inset 0 -0.32em 0 0 color-mix(in srgb, var(--sc-wash-ink) 14%, transparent);
+}
+
+/* The hero's link is pale sapling on the dark hero; its wash follows. */
+p a.link-5 {
+  --sc-wash-ink: var(--sapling-300);
+}
+
 /* Body
    ========================================================================== */
 html {
@@ -480,7 +499,7 @@ a:hover:not(.c-footer a),
 }
 
 a:hover:not(.c-footer a) {
-  color: var(--wave-500);
+  color: var(--sc-link-hover);
   padding-bottom: 5px;
 }
 
@@ -655,6 +674,12 @@ a:hover:not(.c-footer a) {
 
 .link-5 {
   color: var(--sapling-300);
+}
+
+/* The hero is dark in both schemes, so its link's hover is the pale wave the
+   dark page uses, not the light page's wave-650 (Julius, 10 December 2026). */
+.section.center-copy {
+  --sc-link-hover: var(--wave-300);
 }
 
 .paragraph-3 {
