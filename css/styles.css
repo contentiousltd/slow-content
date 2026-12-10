@@ -1325,8 +1325,10 @@ button:focus:not(:focus-visible) {
     margin-right: var(--page-gutter-phone, 1.5rem);
   }
 
-  /* The footer: the package before 0.100.0 puts its phone edge at 16px. */
-  .c-footer {
-    --chrome-gutter: var(--page-gutter-phone, 1.5rem);
+  /* The footer: its rows are also .c-section__inner, whose 1rem phone padding
+     (the package before 0.100.0) sets the edge here. */
+  .c-footer .c-section__inner {
+    padding-left: var(--page-gutter-phone, 1.5rem);
+    padding-right: var(--page-gutter-phone, 1.5rem);
   }
 }
