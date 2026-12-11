@@ -1001,6 +1001,14 @@ button {
    2026: it was about 1.1:1 on the page (Julius: signatures standardised). The
    page keeps its own link behaviour, the wash and the wave. */
 
+/* The hero and the "Why we're here" band are dark in both schemes, so the ring
+   there is the system's on-dark stop (wave-450), as the package's inverse
+   surface gives it. */
+.section.center-copy,
+.section.wide {
+  --focus-ring: var(--focus-ring-on-dark);
+}
+
 /* ==========================================================================
    RESPONSIVE - Tablet (991px)
    ========================================================================== */
