@@ -1294,6 +1294,12 @@ button:focus:not(:focus-visible) {
     margin-right: var(--page-gutter-phone, 2rem);
   }
 
+  /* The burger's lines, not its 10px padding, sit on the margin (Julius,
+     11 December 2026), as the suite's SiteMenu burger does. */
+  .menu-button:not(.open) {
+    margin-right: -10px;
+  }
+
   .feature-wrap {
     width: auto;
     margin-left: var(--page-gutter-phone, 2rem);
