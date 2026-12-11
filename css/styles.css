@@ -1290,22 +1290,22 @@ button:focus:not(:focus-visible) {
   .hero-content {
     width: auto !important;
     max-width: none;
-    margin-left: var(--page-gutter-phone, 1.5rem);
-    margin-right: var(--page-gutter-phone, 1.5rem);
+    margin-left: var(--page-gutter-phone, 2.25rem);
+    margin-right: var(--page-gutter-phone, 2.25rem);
   }
 
   .feature-wrap {
     width: auto;
-    margin-left: var(--page-gutter-phone, 1.5rem);
-    margin-right: var(--page-gutter-phone, 1.5rem);
+    margin-left: var(--page-gutter-phone, 2.25rem);
+    margin-right: var(--page-gutter-phone, 2.25rem);
     padding-left: 0;
     padding-right: 0;
   }
 
   .wrap,
   .quote-slider {
-    padding-left: var(--page-gutter-phone, 1.5rem);
-    padding-right: var(--page-gutter-phone, 1.5rem);
+    padding-left: var(--page-gutter-phone, 2.25rem);
+    padding-right: var(--page-gutter-phone, 2.25rem);
   }
 
   .brand {
@@ -1321,15 +1321,15 @@ button:focus:not(:focus-visible) {
 
   .container {
     width: auto;
-    margin-left: var(--page-gutter-phone, 1.5rem);
-    margin-right: var(--page-gutter-phone, 1.5rem);
+    margin-left: var(--page-gutter-phone, 2.25rem);
+    margin-right: var(--page-gutter-phone, 2.25rem);
   }
 
   /* The footer: its rows are also .c-section__inner, whose 1rem phone padding
      (the package before 0.100.0) sets the edge here. */
   .c-footer .c-section__inner {
-    padding-left: var(--page-gutter-phone, 1.5rem);
-    padding-right: var(--page-gutter-phone, 1.5rem);
+    padding-left: var(--page-gutter-phone, 2.25rem);
+    padding-right: var(--page-gutter-phone, 2.25rem);
   }
 }
 
