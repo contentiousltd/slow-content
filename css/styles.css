@@ -441,7 +441,7 @@ body {
 
 .nav {
   display: block;
-  width: 1080px !important;
+  width: var(--container-max-width, 80rem) !important;
   max-width: 90%;
   margin-left: auto;
   margin-right: auto;
@@ -520,7 +520,7 @@ a:hover:not(.c-footer a) {
 .hero-content {
   position: relative;
   z-index: 0;
-  width: 1080px;
+  width: var(--container-max-width, 80rem);
   max-width: 90%;
   margin-left: auto;
   margin-right: auto;
@@ -571,7 +571,7 @@ a:hover:not(.c-footer a) {
 .feature-wrap {
   display: flex;
   width: 90%;
-  max-width: 1080px;
+  max-width: var(--container-max-width, 80rem);
   margin-top: 10vh;
   margin-bottom: 10vh;
   margin-left: auto;
@@ -621,7 +621,7 @@ a:hover:not(.c-footer a) {
 /* Wrap & Container
    ========================================================================== */
 .wrap {
-  max-width: 1080px;
+  max-width: var(--container-max-width, 80rem);
   margin-left: auto;
   margin-right: auto;
   padding-top: 20px;
@@ -845,7 +845,7 @@ a:hover:not(.c-footer a) {
 .quote-slider {
   position: relative;
   width: 100%;
-  max-width: 1080px;
+  max-width: var(--container-max-width, 80rem);
   margin-top: 10vh;
   margin-bottom: 10vh;
   margin-left: auto;
@@ -1331,4 +1331,11 @@ button:focus:not(:focus-visible) {
     padding-left: var(--page-gutter-phone, 1.5rem);
     padding-right: var(--page-gutter-phone, 1.5rem);
   }
+}
+
+/* The page column is the suite's one, 1280 (--container-max-width, Julius,
+   10 December 2026; was 1080 here). The footer's rows are also
+   .c-section__inner, a flat 80rem box before @contentious/ui 0.100.0. */
+.c-footer .c-section__inner {
+  max-width: calc(var(--container-max-width, 80rem) + 4rem);
 }
