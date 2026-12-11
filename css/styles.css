@@ -996,19 +996,10 @@ button {
   font-family: inherit;
 }
 
-/* Focus styles for accessibility
-   ========================================================================== */
-a:focus,
-button:focus {
-  outline: 2px solid var(--sapling-500);
-  outline-offset: 2px;
-}
-
-/* Skip focus outline for mouse users */
-a:focus:not(:focus-visible),
-button:focus:not(:focus-visible) {
-  outline: none;
-}
+/* Focus: the suite's ring (@contentious/ui 0.102.0, wave, 2px), on everything
+   that takes keyboard focus. The page's own sapling-500 ring went on 11 December
+   2026: it was about 1.1:1 on the page (Julius: signatures standardised). The
+   page keeps its own link behaviour, the wash and the wave. */
 
 /* ==========================================================================
    RESPONSIVE - Tablet (991px)
