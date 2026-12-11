@@ -441,7 +441,7 @@ body {
 
 .nav {
   display: block;
-  width: 1080px !important;
+  width: var(--container-max-width, 80rem) !important;
   max-width: 90%;
   margin-left: auto;
   margin-right: auto;
@@ -520,7 +520,7 @@ a:hover:not(.c-footer a) {
 .hero-content {
   position: relative;
   z-index: 0;
-  width: 1080px;
+  width: var(--container-max-width, 80rem);
   max-width: 90%;
   margin-left: auto;
   margin-right: auto;
@@ -571,7 +571,7 @@ a:hover:not(.c-footer a) {
 .feature-wrap {
   display: flex;
   width: 90%;
-  max-width: 1080px;
+  max-width: var(--container-max-width, 80rem);
   margin-top: 10vh;
   margin-bottom: 10vh;
   margin-left: auto;
@@ -621,7 +621,7 @@ a:hover:not(.c-footer a) {
 /* Wrap & Container
    ========================================================================== */
 .wrap {
-  max-width: 1080px;
+  max-width: var(--container-max-width, 80rem);
   margin-left: auto;
   margin-right: auto;
   padding-top: 20px;
@@ -845,7 +845,7 @@ a:hover:not(.c-footer a) {
 .quote-slider {
   position: relative;
   width: 100%;
-  max-width: 1080px;
+  max-width: var(--container-max-width, 80rem);
   margin-top: 10vh;
   margin-bottom: 10vh;
   margin-left: auto;
@@ -1279,4 +1279,69 @@ button:focus:not(:focus-visible) {
 
 
 }
+}
+
+/* The suite's one phone margin, 32px (Julius, 11 December 2026): on phones the
+   nav, hero, features, quotes and lists all sit --page-gutter-phone from the
+   window, as every other product's text does. It was 5% of the width (about
+   19.5px) for the nav and hero and 5vw to 15vw for the rest. */
+@media screen and (max-width: 767px) {
+  .nav,
+  .hero-content {
+    width: auto !important;
+    max-width: none;
+    margin-left: var(--page-gutter-phone, 2rem);
+    margin-right: var(--page-gutter-phone, 2rem);
+  }
+
+  /* The burger's lines, not its 10px padding, sit on the margin (Julius,
+     11 December 2026), as the suite's SiteMenu burger does. */
+  .menu-button:not(.open) {
+    margin-right: -10px;
+  }
+
+  .feature-wrap {
+    width: auto;
+    margin-left: var(--page-gutter-phone, 2rem);
+    margin-right: var(--page-gutter-phone, 2rem);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .wrap,
+  .quote-slider {
+    padding-left: var(--page-gutter-phone, 2rem);
+    padding-right: var(--page-gutter-phone, 2rem);
+  }
+
+  .brand {
+    padding-left: 0;
+  }
+
+  /* The hero's 1vw inset (767px block above) and the 90%-wide .container
+     ("I agree. What can I do?", the links) kept text off the margin. */
+  .hero-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .container {
+    width: auto;
+    margin-left: var(--page-gutter-phone, 2rem);
+    margin-right: var(--page-gutter-phone, 2rem);
+  }
+
+  /* The footer: its rows are also .c-section__inner, whose 1rem phone padding
+     (the package before 0.100.0) sets the edge here. */
+  .c-footer .c-section__inner {
+    padding-left: var(--page-gutter-phone, 2rem);
+    padding-right: var(--page-gutter-phone, 2rem);
+  }
+}
+
+/* The page column is the suite's one, 1280 (--container-max-width, Julius,
+   10 December 2026; was 1080 here). The footer's rows are also
+   .c-section__inner, a flat 80rem box before @contentious/ui 0.100.0. */
+.c-footer .c-section__inner {
+  max-width: calc(var(--container-max-width, 80rem) + 4rem);
 }
