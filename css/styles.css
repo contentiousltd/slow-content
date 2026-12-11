@@ -996,18 +996,25 @@ button {
   font-family: inherit;
 }
 
-/* Focus styles for accessibility
-   ========================================================================== */
-a:focus,
-button:focus {
-  outline: 2px solid var(--sapling-500);
-  outline-offset: 2px;
+/* Focus: the suite's ring (@contentious/ui 0.102.0, wave, 2px), on everything
+   that takes keyboard focus. The page's own sapling-500 ring went on 11 December
+   2026: it was about 1.1:1 on the page (Julius: signatures standardised). The
+   page keeps its own link behaviour, the wash and the wave. */
+
+/* Focus wears the page's link colour (ui 0.103.0, Julius, 11 December 2026: focus
+   takes the signature). Slow Content borrows the practice's signature, whose link
+   is fire, so the ring is set here from --sc-link: sapling-650 on the page,
+   sapling-400 in dark. */
+:root {
+  --focus-ring: var(--sc-link);
 }
 
-/* Skip focus outline for mouse users */
-a:focus:not(:focus-visible),
-button:focus:not(:focus-visible) {
-  outline: none;
+/* The hero and the "Why we're here" band are dark in both schemes, so the ring
+   there is the link's dark stop, sapling-400. */
+.hero,
+.section.center-copy,
+.section.wide {
+  --focus-ring: var(--sapling-400);
 }
 
 /* ==========================================================================

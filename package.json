@@ -12,6 +12,6 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@contentious/ui": "npm:@contentiousltd/ui@0.100.0"
+    "@contentious/ui": "npm:@contentiousltd/ui@0.103.0"
   }
 }
