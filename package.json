@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "(trap 'kill 0' EXIT; node build.mjs --watch & python3 -m http.server 4173 --directory dist --bind 0.0.0.0)",
-    "check:ledger": "node scripts/check-ledger.mjs --overrides css/overrides.css"
+    "check:ledger": "node scripts/check-ledger.mjs --overrides css/overrides.css",
+    "check:signature-drift": "node node_modules/@contentious/ui/scripts/check-signature-drift.mjs"
   },
   "engines": {
     "node": ">=22"

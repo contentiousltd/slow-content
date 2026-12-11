@@ -1,0 +1,17 @@
+[
+  {
+    "file": "css/styles.css",
+    "roles": [
+      "focus-ring"
+    ],
+    "reason": "Slow Content wears the practice's signature (fire links) but its own colours are sapling and wave, as equal partners (Julius, 11 December 2026), so its focus ring follows its own link, --sc-link: sapling-650 on the page, sapling-400 on the hero and dark bands."
+  },
+  {
+    "file": "css/overrides.css",
+    "roles": [
+      "accent-link-on-reverse",
+      "accent-link-on-reverse-hover"
+    ],
+    "reason": "Ledger 4: the shared footer's links take Slow Content's sapling (sapling-400, hover sapling-300, as Content Operating Model's dark footer) rather than the practice's fire."
+  }
+]
