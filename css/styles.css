@@ -1281,7 +1281,7 @@ button:focus:not(:focus-visible) {
 }
 }
 
-/* The suite's one phone margin, 36px (Julius, 11 December 2026): on phones the
+/* The suite's one phone margin, 32px (Julius, 11 December 2026): on phones the
    nav, hero, features, quotes and lists all sit --page-gutter-phone from the
    window, as every other product's text does. It was 5% of the width (about
    19.5px) for the nav and hero and 5vw to 15vw for the rest. */
@@ -1290,22 +1290,22 @@ button:focus:not(:focus-visible) {
   .hero-content {
     width: auto !important;
     max-width: none;
-    margin-left: var(--page-gutter-phone, 2.25rem);
-    margin-right: var(--page-gutter-phone, 2.25rem);
+    margin-left: var(--page-gutter-phone, 2rem);
+    margin-right: var(--page-gutter-phone, 2rem);
   }
 
   .feature-wrap {
     width: auto;
-    margin-left: var(--page-gutter-phone, 2.25rem);
-    margin-right: var(--page-gutter-phone, 2.25rem);
+    margin-left: var(--page-gutter-phone, 2rem);
+    margin-right: var(--page-gutter-phone, 2rem);
     padding-left: 0;
     padding-right: 0;
   }
 
   .wrap,
   .quote-slider {
-    padding-left: var(--page-gutter-phone, 2.25rem);
-    padding-right: var(--page-gutter-phone, 2.25rem);
+    padding-left: var(--page-gutter-phone, 2rem);
+    padding-right: var(--page-gutter-phone, 2rem);
   }
 
   .brand {
@@ -1321,15 +1321,15 @@ button:focus:not(:focus-visible) {
 
   .container {
     width: auto;
-    margin-left: var(--page-gutter-phone, 2.25rem);
-    margin-right: var(--page-gutter-phone, 2.25rem);
+    margin-left: var(--page-gutter-phone, 2rem);
+    margin-right: var(--page-gutter-phone, 2rem);
   }
 
   /* The footer: its rows are also .c-section__inner, whose 1rem phone padding
      (the package before 0.100.0) sets the edge here. */
   .c-footer .c-section__inner {
-    padding-left: var(--page-gutter-phone, 2.25rem);
-    padding-right: var(--page-gutter-phone, 2.25rem);
+    padding-left: var(--page-gutter-phone, 2rem);
+    padding-right: var(--page-gutter-phone, 2rem);
   }
 }
 
